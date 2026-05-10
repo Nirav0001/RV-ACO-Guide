@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RV ACO Guide</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg: #060b14;
+  --surface: rgba(14, 23, 38, 0.88);
+  --surface-2: rgba(19, 31, 51, 0.92);
+  --border: rgba(88, 166, 255, 0.16);
+  --border-bright: rgba(88, 166, 255, 0.35);
+  --text: #edf4ff;
+  --muted: rgba(237, 244, 255, 0.64);
+  --blue: #58a6ff;
+  --blue-dark: #1f6feb;
+  --glow: rgba(88, 166, 255, 0.25);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at top right, rgba(31,111,235,0.18), transparent 30%),
+    radial-gradient(circle at bottom left, rgba(88,166,255,0.12), transparent 35%);
+  pointer-events: none;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 32px 22px;
+  border-right: 1px solid var(--border);
+  background: rgba(8, 13, 23, 0.92);
+  backdrop-filter: blur(16px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.logo-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #58a6ff, #1f6feb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  box-shadow: 0 0 25px rgba(88,166,255,0.35);
+}
+
+.logo-text h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+.logo-text p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 14px 16px;
+  border-radius: 14px;
+  transition: 0.25s ease;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav a:hover {
+  background: rgba(88,166,255,0.1);
+  color: white;
+  border: 1px solid var(--border);
+  box-shadow: 0 0 20px rgba(88,166,255,0.12);
+}
+
+.main {
+  flex: 1;
+  padding: 60px;
+  max-width: 1200px;
+}
+
+.hero {
+  margin-bottom: 60px;
+}
+
+.kicker {
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.hero h2 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 72px;
+  line-height: 0.95;
+  margin-bottom: 22px;
+}
+
+.hero p {
+  max-width: 760px;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.section {
+  margin-bottom: 90px;
+}
+
+.section-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 38px;
+  margin-bottom: 26px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 0 40px rgba(0,0,0,0.22);
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.step {
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.step::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #58a6ff, #1f6feb);
+}
+
+.step-number {
+  font-family: 'Rajdhani', sans-serif;
+  color: var(--blue);
+  font-size: 42px;
+  margin-bottom: 14px;
+}
+
+.step h3 {
+  margin-bottom: 14px;
+  font-size: 20px;
+}
+
+.step p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.rule {
+  background: rgba(88,166,255,0.08);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.rule h4 {
+  margin-bottom: 10px;
+  color: var(--blue);
+}
+
+.rule p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.highlight {
+  margin-top: 20px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: rgba(31,111,235,0.12);
+  border: 1px solid rgba(88,166,255,0.2);
+}
+
+.highlight strong {
+  color: white;
+}
+
+.sites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.site-pill {
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: rgba(88,166,255,0.08);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.faq-item h4 {
+  margin-bottom: 10px;
+}
+
+.faq-item p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.footer {
+  padding-top: 30px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.image-wrap {
+  margin-top: 24px;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+}
+
+.image-wrap img {
+  width: 100%;
+  display: block;
+}
+
+@media (max-width: 980px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .main {
+    padding: 34px 22px;
+  }
+
+  .hero h2 {
+    font-size: 48px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">RV</div>
+      <div class="logo-text">
+        <h1>RV ACO</h1>
+        <p>Automated Checkout Guide</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="#overview">Overview</a>
+      <a href="#flow">Submission Flow</a>
+      <a href="#rules">Golden Rules</a>
+      <a href="#jigging">Jigging Guide</a>
+      <a href="#pas">PAS</a>
+      <a href="#faq">FAQ</a>
+      <a href="#support">Support</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <section class="hero" id="overview">
+      <div class="kicker">Resell Vault</div>
+      <h2>ACO Sign Up<br>Guide</h2>
+      <p>
+        Automated Checkout means we run bots on your behalf for limited and profitable releases.
+        You provide your billing, shipping and payment profiles, and we handle the rest.
+        Drops are announced in <strong>#releases</strong> where you can quickly select items and submit profiles privately.
+      </p>
+    </section>
+
+    <section class="section" id="flow">
+      <h3 class="section-title">⚡ Submission Flow</h3>
+
+      <div class="grid">
+
+        <div class="step">
+          <div class="step-number">01</div>
+          <h3>Drop Posted</h3>
+          <p>
+            All drops are announced inside <strong>#releases</strong>. Users can view drop information,
+            select items and submit profiles directly through the bot embed.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">02</div>
+          <h3>Select Items</h3>
+          <p>
+            Click <strong>Select Items & Submit</strong> and choose either specific items or all profitable items.
+            Submissions are handled privately.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">03</div>
+          <h3>Create Profiles</h3>
+          <p>
+            Download and fill out the attached <strong>.xlsx template</strong> with your billing, shipping and payment information.
+            Once completed, convert the file into a <strong>.csv</strong> before submitting it to the bot DMs.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">04</div>
+          <h3>Upload & Confirmation</h3>
+          <p>
+            Upload your CSV directly into the bot DMs. Your file should be named <strong>ACO[discord user].csv</strong>. Once uploaded the bot validates the format, confirms your submission and automatically replaces any previous entries.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="rules">
+      <h3 class="section-title">⭐ Golden Rules</h3>
+
+      <div class="rules">
+
+        <div class="rule">
+          <h4>Billing & Shipping Must Match</h4>
+          <p>
+            Billing and shipping should always match unless instructed otherwise.
+            Mismatches increase cancellation risk.
+          </p>
+        </div>
+
+        <div class="rule">
+          <h4>Use Virtual Cards</h4>
+          <p>
+            Virtual cards are highly recommended for running multiple profiles safely and efficiently.
+          </p>
+        </div>
+
+        <div class="rule">
+          <h4>Follow 2:1 Ratio</h4>
+          <p>
+            Recommended ratio:
+            1 unique/jigged address for every real address.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="jigging">
+      <h3 class="section-title">🔧 Jigging Guide</h3>
+
+      <div class="card">
+        <p>
+          Jigging modifies addresses slightly so they appear unique to anti-bot systems while still delivering to the same location.
+        </p>
+
+        <div class="highlight">
+          <strong>Recommended Ratio:</strong>
+          2:1 — 1 unique/jigged address for every real address.
+        </div>
+
+        <div class="grid" style="margin-top: 24px;">
+
+          <div class="step">
+            <h3>Letter Swap + Address Line 2</h3>
+            <p>
+              <strong>Real Address</strong><br><br>
+              123 MAIN STREET
+              <br><br>
+              <strong>Jigged Address</strong><br><br>
+              123 M41N ST33T<br>
+              Unit C
+            </p>
+          </div>
+
+          <div class="step">
+            <h3>Unit / Lot Jig</h3>
+            <p>
+              <strong>Real Address</strong><br><br>
+              123 MAIN STREET
+              <br><br>
+              <strong>Jigged Address</strong><br><br>
+              Lot C 123 Maiinn Strete<br>
+              House 123
+            </p>
+          </div>
+
+          <div class="step">
+            <h3>Address Line 2 Variations</h3>
+            <p>
+              Always add Address Line 2 variations when jigging.
+              <br><br>
+              Examples:
+              <br><br>
+              Unit A<br>
+              Unit C<br>
+              Lot B<br>
+              Flat 2<br>
+              Rear Door
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    
+
+    <section class="section" id="pas">
+      <h3 class="section-title">💰 PAS</h3>
+
+      <div class="card">
+        <p>
+          PAS (Profit After Sale) is our commission charged on successful shipped orders only.
+        </p>
+
+        <div class="highlight">
+          <strong>18% PAS</strong><br><br>
+          Charged only on successful shipped orders.
+          No shipment = no PAS.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <h3 class="section-title">❓ FAQ</h3>
+
+      <div class="faq">
+
+        <div class="faq-item">
+          <h4>Do I need botting experience?</h4>
+          <p>No. We handle the entire backend process for you.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>Can I resubmit profiles?</h4>
+          <p>Yes. New submissions automatically replace older ones.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>What happens if a checkout fails?</h4>
+          <p>No PAS is charged unless the order successfully ships.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="support">
+      <h3 class="section-title">🎟️ Need Help?</h3>
+
+      <div class="card">
+        <p>
+          Open a support ticket if you need help with:
+        </p>
+
+        <ul style="padding-left:20px; color: var(--muted); line-height: 2;">
+          <li>Profile setup</li>
+          <li>CSV formatting</li>
+          <li>3DS issues</li>
+          <li>Virtual cards</li>
+          <li>Drop questions</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="footer">
+      Resell Vault ACO • Built for high-speed retail automation.
+    </div>
+
+  </main>
+
+</div>
+
+</body>
+</html>
